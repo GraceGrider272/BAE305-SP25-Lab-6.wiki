@@ -37,4 +37,9 @@ The program was tested by sending commands through the serial interface and obse
 
 ### Collision Avoidance Programming
 
-The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. 
+The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. After the scheduled lab session, the distance sensing code was successfully integrated with the motor control, algorithm. The program continuously monitors the distance measured by the ultrasonic sensor and automatically stops the motors when an object is detected closer than 10 cm. This functionality was tested after implementation to confirm that the robot stops when approaching an obstacle again through the serial interface. 
+
+### Provided Code 
+
+* Ultrasonic sensor distance measurement code (Part 1)
+* SparkFun motor driver control code (Part 2 base program)
