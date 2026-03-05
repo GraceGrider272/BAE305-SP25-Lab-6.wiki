@@ -27,3 +27,14 @@ The calculated distance values were printed to the Serial Monitor to observe the
 
 ### Part 2 - Motor Control 
  
+The RedBoard was connected to the motor driver and two motors as shown in the lab manual (**photo**) wiring diagram. The base motor control code provided by SparkFun was first uploaded to verify that both motors were wired correctly and capable of moving in both directions. 
+
+After verifying the wiring, the code was modified so that commands could be sent through the Serial Monitor to control the robot’s movement. The commands allowed the robot to move forward, backward, left, or right. These speeds were implemented using different PWM values applied to the motor driver speed control pins. 
+
+
+The program was tested by sending commands through the serial interface and observing the resulting motion of the motors. 
+
+
+### Collision Avoidance Programming
+
+The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. 
