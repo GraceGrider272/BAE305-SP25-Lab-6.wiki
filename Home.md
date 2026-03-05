@@ -58,3 +58,26 @@ Although the sensor showed high resolution, some minor fluctuations in the readi
 ## Motor Driver and Motor Movement 
 
 After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBorad to verify the wiring configuration. Both motors resounded correctly the control signals and were able to rotate in both forward and reverse directions. 
+
+The modified program allowed the motors to operate at three different speeds: slow, medium, and fast, which were implemented using different PWM values. During testing, the motors successfully responded to serial commands that controlled both direction and speed of the robot. 
+
+Through experimentation, it was determined that the minimum speed value required for the motos to begin moving forward was 30. Speed values below this threshold were insufficient to overcome the mechanical resistance and friction of the motors. 
+
+The robot was also tested for directional movement. Commands sent through the serial monitor successfully caused the robot to: 
+
+* move forward 
+* move backwards 
+* turn right 
+* turn left 
+
+These tests confirmed that the motor diver and control code were functioning as intended. 
+
+## Collision Avoidance Functionality
+
+After integrating the ultrasonic sensor code with the motor control program, the robot was able to use distance measurements to prevent collisions. The program continuously monitored the measured distance and automatically stopped the motors when an object was detected within 10 cm of the robot. 
+
+Testing showed that the robot successfully stopped when approaching an obstacle placed in front of the sensor. This demonstrated that the sensor data could be effectively used as input to control the robot’s motion and create a basic obstacle avoidance behavior. 
+
+### Modified Motor Control and Collision Avoidance Code
+
+The base SparkFun motor control program was modified by out team to allow the robot to move at three different speeds (slow, medium, fast) using serial commands. Additional modifications were made to integrate the ultrasonic sensor readings with the motor control logic so that 
