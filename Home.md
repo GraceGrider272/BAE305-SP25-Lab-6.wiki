@@ -43,3 +43,14 @@ The final step of the lab required integrating the ultrasonic sensor code with t
 
 * Ultrasonic sensor distance measurement code (Part 1)
 * SparkFun motor driver control code (Part 2 base program)
+
+
+# Results 
+
+## ultrasonic Sensor Distance Measurement 
+
+The ultrasonic sensor was successfully programmed to measure and transmit distance values through the Arduino serial monitor. When tested with a ruler, the sensor consistently reported distance measurements that were close to the physical distance between the sensor and the object. 
+
+During testing, the sensor demonstrated a resolution of approximately 0.1 mm, allowing it to detect very small changes in position. To evaluate the precision of the sensor, an object was first placed approximately 9.14 mm from the sensor. The object was then moved approximately 1 mm, and the measured distance increased to approximately 10.17 mm. These results confirmed that the sensor could detect small changes in distance. 
+
+Although the sensor showed high resolution, some minor fluctuations in the reading were observed. Even when the object remained completely stationary, the measured distance increased aliens occasionally oscillated by approximately +/- 0.1 mm. This behavior measurements depend on the timing of sound waves, which can be slightly affected by environmental conditions and signal noise. 
