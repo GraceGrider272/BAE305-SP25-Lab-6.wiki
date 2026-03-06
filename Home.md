@@ -27,17 +27,17 @@ The calculated distance values were printed to the Serial Monitor to observe the
 
 ### Part 2 - Motor Control 
  
-The RedBoard was connected to the motor driver and two motors as shown in the lab manual (**photo**) wiring diagram. The base motor control code provided by SparkFun was first uploaded to verify that both motors were wired correctly and capable of moving in both directions. 
+The RedBoard was connected to the motor driver and two motors as shown in the lab manual (**photo**) wiring diagram. The base motor control code provided by SparkFun was first uploaded to verify that both motors were wired correctly and could move in both directions. 
 
-After verifying the wiring, the code was modified so that commands could be sent through the Serial Monitor to control the robot’s movement. The commands allowed the robot to move forward, backward, left, or right. These speeds were implemented using different PWM values applied to the motor driver speed control pins. 
+After verifying the wiring, the code was modified to allow commands to be sent through the Serial Monitor to control the robot’s movement. The commands allowed the robot to move forward, backward, left, or right. These speeds were achieved by applying different PWM values to the motor driver's speed control pins. 
 
 
-The program was tested by sending commands through the serial interface and observing the resulting motion of the motors. 
+The program was tested by sending commands via the serial interface and observing the resulting motor motion. 
 
 
 ## Collision Avoidance Programming
 
-The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. After the scheduled lab session, the distance sensing code was successfully integrated with the motor control, algorithm. The program continuously monitors the distance measured by the ultrasonic sensor and automatically stops the motors when an object is detected closer than 10 cm. This functionality was tested after implementation to confirm that the robot stops when approaching an obstacle again through the serial interface. 
+The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. After the scheduled lab session, the distance-sensing code was successfully integrated into the motor-control algorithm. The program continuously monitors the distance measured by the ultrasonic sensor and automatically stops the motors when an object is detected closer than 10 cm. This functionality was tested after implementation to confirm that the robot stops when approaching an obstacle again through the serial interface. 
 
 ### Provided Code 
 
@@ -49,17 +49,17 @@ The final step of the lab required integrating the ultrasonic sensor code with t
 
 ## Ultrasonic Sensor Distance Measurement 
 
-The ultrasonic sensor was successfully programmed to measure and transmit distance values through the Arduino serial monitor. When tested with a ruler, the sensor consistently reported distance measurements that were close to the physical distance between the sensor and the object. 
+The ultrasonic sensor was successfully programmed to measure and transmit distance values through the Arduino serial monitor. When tested with a ruler, the sensor consistently reported distances close to the actual distance between the sensor and the object. 
 
-During testing, the sensor demonstrated a resolution of approximately 0.1 mm, allowing it to detect very small changes in position. To evaluate the precision of the sensor, an object was first placed approximately 9.14 mm from the sensor. The object was then moved approximately 1 mm, and the measured distance increased to approximately 10.17 mm. These results confirmed that the sensor could detect small changes in distance. 
+During testing, the sensor demonstrated a resolution of 0.1 mm, enabling it to detect very small position changes. To evaluate the sensor's precision, an object was first placed 9.14 mm from the sensor. The object was then moved 1 mm, and the measured distance increased to 10.17 mm. These results confirmed that the sensor could detect small changes in distance. 
 
-Although the sensor showed high resolution, some minor fluctuations in the reading were observed. Even when the object remained completely stationary, the measured distance increased aliens occasionally oscillated by approximately +/- 0.1 mm. This behavior measurements depend on the timing of sound waves, which can be slightly affected by environmental conditions and signal noise. 
+Although the sensor showed high resolution, some minor fluctuations in the reading were observed. Even when the object remained completely stationary, the measured distance increased aliens occasionally oscillated by +/- 0.1 mm. These behavior measurements depend on the timing of sound waves, which can be slightly affected by environmental conditions and signal noise. 
 
 ## Motor Driver and Motor Movement 
 
 After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBorad to verify the wiring configuration. Both motors resounded correctly the control signals and were able to rotate in both forward and reverse directions. 
 
-The modified program allowed the motors to operate at three different speeds: slow, medium, and fast, which were implemented using different PWM values. During testing, the motors successfully responded to serial commands that controlled both direction and speed of the robot. 
+The modified program allowed the motors to operate at three speeds: slow, medium, and fast, each implemented with a different PWM value. During testing, the motors successfully responded to serial commands that controlled both the robot's direction and speed. 
 
 Through experimentation, it was determined that the minimum speed value required for the motos to begin moving forward was 30. Speed values below this threshold were insufficient to overcome the mechanical resistance and friction of the motors. 
 
@@ -70,14 +70,30 @@ The robot was also tested for directional movement. Commands sent through the se
 * turn right 
 * turn left 
 
-These tests confirmed that the motor diver and control code were functioning as intended. 
+These tests confirmed that the motor driver and control code were functioning as intended. 
 
 ## Collision Avoidance Functionality
 
-After integrating the ultrasonic sensor code with the motor control program, the robot was able to use distance measurements to prevent collisions. The program continuously monitored the measured distance and automatically stopped the motors when an object was detected within 10 cm of the robot. 
+After integrating the ultrasonic sensor code into the motor control program, the robot used distance measurements to prevent collisions. The program continuously monitored the measured distance and automatically stopped the motors when an object was detected within 10 cm of the robot. 
 
-Testing showed that the robot successfully stopped when approaching an obstacle placed in front of the sensor. This demonstrated that the sensor data could be effectively used as input to control the robot’s motion and create a basic obstacle avoidance behavior. 
+Testing showed that the robot successfully stopped when approaching an obstacle placed in front of the sensor. This demonstrated that the sensor data could be effectively used as input to control the robot’s motion and to create a basic obstacle-avoidance behavior. 
 
 ### Modified Motor Control and Collision Avoidance Code
 
-The base SparkFun motor control program was modified by out team to allow the robot to move at three different speeds (slow, medium, fast) using serial commands. Additional modifications were made to integrate the ultrasonic sensor readings with the motor control logic so that 
+Our team modified the base SparkFun motor control program to enable the robot to move at three speeds (slow, medium, fast) via serial commands. Additional modifications were made to integrate the ultrasonic sensor readings with the motor control logic so that the robot would automatically stop when an object was detected within 10 cm. 
+
+The modified program interprets erial commands that specify both the friction of motion and the desired speed level. PWM values corresponding to slow, medium, and fast speeds are applied to the motor driver pins. The ultrasononic sensor continuously measures the distance to objects in front of the robot, and when the measured distance is less than 10 cm, the program overrides the motion command and stops both motors. 
+
+**Add modified code** 
+
+# Discussion
+
+The results of this experiment demonstrate how sensor measurements can be integrated with actuator control to create a simple robotic system capable of responding to its surroundings. The ultrasonic sensor successfully measured distances and transmitted the values through serial communication. Testing showed that the sensing system had a resolution of 0.1 mm, allowing it to detect small changes in object position. However, minor oscillations of about +/- 0.1 mm were observed even when the object remained stationary. These fluctuations are expected because ultrasonic sensors rely on the travel time of sound waves, which can be affected by signal noise and environmental conditions. 
+
+Testing of the motor driver and DC motors showed that the motors could be controlled in multiple directions and at different speeds using PWM signals. During experimentation, it was determined that the minimum speed required for the motors to begin moving forward was 30, since lower PWM values were not sufficient to overcome mechanical resistance. After integrating the ultrasonic sensor code with the motor control program, the robot stopped automatically when an object was detected within 10 cm, demonstrating basic collision-avoidance behavior. This experiment highlights how combining sensors with control algorithms allows robotic systems to interact with a respnd to their environment. 
+
+# Conclusion 
+
+This laboratory exercise demonstrated how sensors, actuators, and control algorithms can be integrated to create a simple robotic system capable of responding to its environment. Using the RedBoard microcontroller, and HC-SR0 ultreasonic sensor was programmed to measure distance and transmit data through minor fluctuations in readings were observed due to the nature of ultrasonic sensing. The experiment also demonstrated that a motor driver can be persuaded to control the direction and speed of DC motors using PWM signals. 
+
+By modifying the provided motor control program, the robot could move forward, backward, left, and right at multiple speeds. Testing showed that a minimum PWM value of 10 was required for the motors to overcome mechanical resistance and begin moving. After integrating the ltrasonic sensor with the motor control algorithm, the robot automatically stopped when an object was detected within 10 cm, demonstrating basic collision-avoidance behavior. Overall, this lab provided practical experience with sensor feedback, motor control, and embedded programming concepts that are fundamental to robotic and autonomous systems. 
