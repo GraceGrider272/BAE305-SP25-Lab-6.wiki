@@ -15,7 +15,13 @@ In the first part of the lab, an HC-SR04 ultrasonic sensor was connected to the 
 
 The experiment was performed using a RedBoard microcontroller from the SparkFun Inventor's Kit, an HC-SR04 ultrasonic distance sensor, a TB6612FNG motor driver, and two DC motors. The RedBoard was connected to a computer running the Arduino IDE for programming and serial communication. 
 
-In part 1, the ultrasonic sensor was connected to the RedBoard following the wiring diagram provided in the lab manual. The sensor includes four pins: VCC, GND, Trig, and Echo. The Trig and Echo pins were connected to digital pins on the RedBoard to allow the Arduino to trigger the ultrasonic pulse and measure the return signal used to calculate distance. 
+In part 1, the ultrasonic sensor was connected to the RedBoard following the wiring diagram provided in the lab manual. The sensor includes four pins: VCC, GND, Trig, and Echo. The Trig and Echo pins were connected to digital pins on the RedBoard to allow the Arduino to trigger the ultrasonic pulse and measure the return signal used to calculate distance.
+
+<figure> 
+
+![sound sensor ](https://github.com/user-attachments/assets/64c72ea8-86b7-43b3-8ed4-c9442e6445f2)
+*Figure 1: Wired RedBoard circuit showing the Ultrasonic Sensor*
+ 
 
 In part 2, the connections for the ultrasonic sensors were moved to digital pins 7 and 6. The motor driver (TB6612FNG) was then connected between the RedBoard and two DC motors. The mother's driver allows the Arduino to control both the speed and direction of the motors using PWM signals and directional control pins. Each motor was connected to a channel on the motor driver, allowing independent control of the robot's left and right wheels. 
 
@@ -27,7 +33,7 @@ The calculated distance values were printed to the Serial Monitor to observe the
 
 ### Part 2 - Motor Control 
  
-The RedBoard was connected to the motor driver and two motors as shown in the lab manual (**photo**) wiring diagram. The base motor control code provided by SparkFun was first uploaded to verify that both motors were wired correctly and could move in both directions. 
+The RedBoard was connected to the motor driver and two motors as shown in the lab manual wiring diagram. The base motor control code provided by SparkFun was first uploaded to verify that both motors were wired correctly and could move in both directions. 
 
 After verifying the wiring, the code was modified to allow commands to be sent through the Serial Monitor to control the robot’s movement. The commands allowed the robot to move forward, backward, left, or right. These speeds were achieved by applying different PWM values to the motor driver's speed control pins. 
 
@@ -51,13 +57,23 @@ The final step of the lab required integrating the ultrasonic sensor code with t
 
 The ultrasonic sensor was successfully programmed to measure and transmit distance values through the Arduino serial monitor. When tested with a ruler, the sensor consistently reported distances close to the actual distance between the sensor and the object. 
 
-During testing, the sensor demonstrated a resolution of 0.1 mm, enabling it to detect very small position changes. To evaluate the sensor's precision, an object was first placed 9.14 mm from the sensor. The object was then moved 1 mm, and the measured distance increased to 10.17 mm. These results confirmed that the sensor could detect small changes in distance. 
+<figure>
 
-Although the sensor showed high resolution, some minor fluctuations in the reading were observed. Even when the object remained completely stationary, the measured distance increased aliens occasionally oscillated by +/- 0.1 mm. These behavior measurements depend on the timing of sound waves, which can be slightly affected by environmental conditions and signal noise. 
+![measure distance](https://github.com/user-attachments/assets/25040178-b714-47c1-8737-54cd663efd79)
+*Figure 2: Example measurement of a stationary object with a ruler*
+
+During testing, the sensor demonstrated the ability to detect small changes in position. To evaluate the sensor's precision, an object was first placed 9.14 cm from the sensor. The object was then moved 1 cm, and the measured distance increased to 10.17 cm. These results confirmed that the sensor could detect small changes in distance. 
+
+Figure 3 shows a sample of the distance measurements recorded in the Arduino serial monitor during testing. Even when the object remained stationary, the measured distance values fluctuated slightly between 4.24 and 4.34 cm, corresponding to a variation of 0.10 cm (1 mm). These fluctuations occur because the measurement depends on the timing of sound waves, which can be slightly affected by environmental conditions and signal noise. 
+
+<figure>
+
+![measure vaues ](https://github.com/user-attachments/assets/d6abbd78-abb9-43fb-a66e-763df36ebef3)
+*Figure 3: Serial monitor output showing repeated ultrasonic distance measurements* 
 
 ## Motor Driver and Motor Movement 
 
-After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBorad to verify the wiring configuration. Both motors resounded correctly the control signals and were able to rotate in both forward and reverse directions. 
+After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. 
 
 The modified program allowed the motors to operate at three speeds: slow, medium, and fast, each implemented with a different PWM value. During testing, the motors successfully responded to serial commands that controlled both the robot's direction and speed. 
 
@@ -88,12 +104,12 @@ The modified program interprets erial commands that specify both the friction of
 
 # Discussion
 
-The results of this experiment demonstrate how sensor measurements can be integrated with actuator control to create a simple robotic system capable of responding to its surroundings. The ultrasonic sensor successfully measured distances and transmitted the values through serial communication. Testing showed that the sensing system had a resolution of 0.1 mm, allowing it to detect small changes in object position. However, minor oscillations of about +/- 0.1 mm were observed even when the object remained stationary. These fluctuations are expected because ultrasonic sensors rely on the travel time of sound waves, which can be affected by signal noise and environmental conditions. 
+The results of this experiment demonstrate how sensor measurements can be integrated with actuator control to create a simple robotic system capable of responding to its surroundings. The ultrasonic sensor successfully measured distances and transmitted the values through serial communication. Testing showed that the sensing system had a resolution of 0.1 cm, allowing it to detect small changes in object position. However, minor oscillations of about +/- 0.1 cm were observed even when the object remained stationary. These fluctuations are expected because ultrasonic sensors rely on the travel time of sound waves, which can be affected by signal noise and environmental conditions. 
 
 Testing of the motor driver and DC motors showed that the motors could be controlled in multiple directions and at different speeds using PWM signals. During experimentation, it was determined that the minimum speed required for the motors to begin moving forward was 30, since lower PWM values were not sufficient to overcome mechanical resistance. After integrating the ultrasonic sensor code with the motor control program, the robot stopped automatically when an object was detected within 10 cm, demonstrating basic collision-avoidance behavior. This experiment highlights how combining sensors with control algorithms allows robotic systems to interact with a respnd to their environment. 
 
 # Conclusion 
 
-This laboratory exercise demonstrated how sensors, actuators, and control algorithms can be integrated to create a simple robotic system capable of responding to its environment. Using the RedBoard microcontroller, and HC-SR0 ultreasonic sensor was programmed to measure distance and transmit data through minor fluctuations in readings were observed due to the nature of ultrasonic sensing. The experiment also demonstrated that a motor driver can be persuaded to control the direction and speed of DC motors using PWM signals. 
+This laboratory exercise demonstrated how sensors, actuators, and control algorithms can be integrated to create a simple robotic system capable of responding to its environment. Using the RedBoard microcontroller and HC-SR04 ultrasonic sensor, the device was programmed to measure distance and transmit data, during which minor fluctuations in readings were observed due to the nature of ultrasonic sensing. The experiment also demonstrated that a motor driver can be persuaded to control the direction and speed of DC motors using PWM signals. 
 
 By modifying the provided motor control program, the robot could move forward, backward, left, and right at multiple speeds. Testing showed that a minimum PWM value of 10 was required for the motors to overcome mechanical resistance and begin moving. After integrating the ltrasonic sensor with the motor control algorithm, the robot automatically stopped when an object was detected within 10 cm, demonstrating basic collision-avoidance behavior. Overall, this lab provided practical experience with sensor feedback, motor control, and embedded programming concepts that are fundamental to robotic and autonomous systems. 
