@@ -1,4 +1,4 @@
-#  Lab 6 - Moving with Purpose: Semsing and Mobility   
+#  Lab 6 - Moving with Purpose: Sensing and Mobility   
 ### Lab Members: Katelyn Grider - Logen Dykes 
 ### Submission: 3/9/26
 ***
@@ -301,7 +301,7 @@ Figure 3 shows a sample of the distance measurements recorded in the Arduino ser
 
 <figure>
 
-![measure vaues ](https://github.com/user-attachments/assets/d6abbd78-abb9-43fb-a66e-763df36ebef3)
+![measure values ](https://github.com/user-attachments/assets/d6abbd78-abb9-43fb-a66e-763df36ebef3)
 *Figure 3: Serial monitor output showing repeated ultrasonic distance measurements* 
 
 ## Part 2: Motor Driver and Motor Movement 
@@ -1363,7 +1363,7 @@ void stopMotors()
 
 The results of this experiment demonstrate how sensor measurements can be integrated with actuator control to create a simple robotic system capable of responding to its surroundings. The ultrasonic sensor successfully measured distances and transmitted the values through serial communication. Testing showed that the sensing system had a resolution of 0.1 cm, allowing it to detect small changes in object position. However, minor oscillations of about +/- 0.1 cm were observed even when the object remained stationary. These fluctuations are expected because ultrasonic sensors rely on the travel time of sound waves, which can be affected by signal noise and environmental conditions. 
 
-Testing of the motor driver and DC motors showed that the motors could be controlled in multiple directions and at different speeds using PWM signals. During experimentation, it was determined that the minimum speed required for the motors to begin moving forward was 30, since lower PWM values were not sufficient to overcome mechanical resistance. After integrating the ultrasonic sensor code with the motor control program, the robot stopped automatically when an object was detected within 10 cm, demonstrating basic collision-avoidance behavior. This experiment highlights how combining sensors with control algorithms allows robotic systems to interact with a respnd to their environment. 
+Testing of the motor driver and DC motors showed that the motors could be controlled in multiple directions and at different speeds using PWM signals. During experimentation, it was determined that the minimum speed required for the motors to begin moving forward was 30, since lower PWM values were not sufficient to overcome mechanical resistance. After integrating the ultrasonic sensor code with the motor control program, the robot stopped automatically when an object was detected within 10 cm, demonstrating basic collision-avoidance behavior. This experiment highlights how combining sensors with control algorithms allows robotic systems to interact with a respond to their environment. 
 
 # Conclusion 
 
