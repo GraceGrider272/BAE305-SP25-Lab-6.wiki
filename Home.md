@@ -31,6 +31,79 @@ The Arduino IDE was used to program the RedBoard to measure distance using the H
 
 The calculated distance values were printed to the Serial Monitor to observe the sensor output in real time. A ruler was used to place an object at known distances from the sensor in order to evaluate the sensor's resolution and precision. 
 
+Here is the base for Part 1:
+
+
+```cpp
+/* 
+
+ * HC-SR04 example sketch 
+
+ * 
+
+ * https://create.arduino.cc/projecthub/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-036380 
+
+ * 
+
+ * by Isaac100 
+
+ */ 
+
+ 
+
+const int trigPin = 11; 
+
+const int echoPin = 12; 
+
+ 
+
+float duration, distance; 
+
+ 
+
+void setup() { 
+
+  pinMode(trigPin, OUTPUT); 
+
+  pinMode(echoPin, INPUT); 
+
+  Serial.begin(9600); 
+
+} 
+
+ 
+
+void loop() { 
+
+  digitalWrite(trigPin, LOW); 
+
+  delayMicroseconds(2); 
+
+  digitalWrite(trigPin, HIGH); 
+
+  delayMicroseconds(10); 
+
+  digitalWrite(trigPin, LOW); 
+
+ 
+
+  duration = pulseIn(echoPin, HIGH); 
+
+  distance = (duration*.0343)/2; 
+
+  Serial.print("Distance: "); 
+
+  Serial.println(distance); 
+
+  delay(100); 
+
+} 
+
+```
+
+
+*Base code for Part 1: Credit to Arduino Project Hub for the code*
+
 ### Part 2 - Motor Control 
  
 The RedBoard was connected to the motor driver and two motors as shown in the lab manual wiring diagram. The base motor control code provided by SparkFun was first uploaded to verify that both motors were wired correctly and could move in both directions. 
