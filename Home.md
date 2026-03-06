@@ -306,7 +306,9 @@ Figure 3 shows a sample of the distance measurements recorded in the Arduino ser
 
 ## Part 2: Motor Driver and Motor Movement 
 
-After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. The base code was modified slightly since we did not use a switch, as the original code includes. The modified base code can be seen here:
+After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. The base code was modified slightly since we did not use a switch, as the original code includes. 
+
+The modified base code can be seen here:
 
 
 ```cpp
