@@ -306,20 +306,19 @@ Figure 3 shows a sample of the distance measurements recorded in the Arduino ser
 
 ## Part 2: Motor Driver and Motor Movement 
 
-After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. 
+After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. The base code was modified slightly since we did not use a switch, as the original code includes. The modified base code can be seen here:
 
-The modified program allowed the motors to operate at three speeds: slow, medium, and fast, each implemented with a different PWM value. During testing, the motors successfully responded to serial commands that controlled both the robot's direction and speed. 
+# Add code here
+*Modified Part 2 Code: Deleted references to the switch*
 
-Through experimentation, it was determined that the minimum speed value required for the motos to begin moving forward was 30. Speed values below this threshold were insufficient to overcome the mechanical resistance and friction of the motors. 
+The modified program allowed the motors to operate at three speeds: slow, medium, and fast, each implemented with a different PWM value. The robot was also tested for directional movement. Commands sent through the serial monitor successfully caused the robot to move in four different directions: forward, backwards, right, and left. During testing, the motors successfully responded to serial commands that controlled both the robot's direction and speed. 
 
-The robot was also tested for directional movement. Commands sent through the serial monitor successfully caused the robot to: 
+Through experimentation, it was determined that the minimum speed value required for the motors to begin moving forward was 30. Speed values below this threshold were insufficient to overcome the mechanical resistance and friction of the motors. 
 
-* move forward 
-* move backwards 
-* turn right 
-* turn left 
+The modified code can be seen here:
 
-These tests confirmed that the motor driver and control code were functioning as intended. 
+#Add code here
+*Modified Part 2 Code: Speed and Directional settings added*
 
 ## Collision Avoidance Functionality
 
@@ -327,13 +326,9 @@ After integrating the ultrasonic sensor code into the motor control program, the
 
 Testing showed that the robot successfully stopped when approaching an obstacle placed in front of the sensor. This demonstrated that the sensor data could be effectively used as input to control the robot’s motion and to create a basic obstacle-avoidance behavior. 
 
-### Modified Motor Control and Collision Avoidance Code
-
-Our team modified the base SparkFun motor control program to enable the robot to move at three speeds (slow, medium, fast) via serial commands. Additional modifications were made to integrate the ultrasonic sensor readings with the motor control logic so that the robot would automatically stop when an object was detected within 10 cm. 
-
-The modified program interprets erial commands that specify both the friction of motion and the desired speed level. PWM values corresponding to slow, medium, and fast speeds are applied to the motor driver pins. The ultrasononic sensor continuously measures the distance to objects in front of the robot, and when the measured distance is less than 10 cm, the program overrides the motion command and stops both motors. 
-
+The modified code can be seen here:
 **Add modified code** 
+*Modified Part 2 Code: Distance measurement control added. Credit to ChatGPT for help in creating this code*
 
 # Discussion
 
