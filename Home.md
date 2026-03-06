@@ -286,7 +286,7 @@ The final step of the lab required integrating the ultrasonic sensor code with t
 
 # Results 
 
-## Ultrasonic Sensor Distance Measurement 
+## Part 1: Ultrasonic Sensor Distance Measurement 
 
 The ultrasonic sensor was successfully programmed to measure and transmit distance values through the Arduino serial monitor. When tested with a ruler, the sensor consistently reported distances close to the actual distance between the sensor and the object. 
 
@@ -304,7 +304,7 @@ Figure 3 shows a sample of the distance measurements recorded in the Arduino ser
 ![measure vaues ](https://github.com/user-attachments/assets/d6abbd78-abb9-43fb-a66e-763df36ebef3)
 *Figure 3: Serial monitor output showing repeated ultrasonic distance measurements* 
 
-## Motor Driver and Motor Movement 
+## Part 2: Motor Driver and Motor Movement 
 
 After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. 
 
