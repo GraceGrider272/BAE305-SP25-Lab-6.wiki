@@ -7,7 +7,7 @@
 
 This laboratory exercise introduced the use of sensors and actuators in an Arduino-based robotic system. The objective of the lad was to learn how an ultrasonic sensor can measure distance and how a motor driver can control the motion of two motors. The experiment also demonstrated how sensor data can guide robot behavior and prevent collisions. 
 
-In the first part of the lab, an HC-SR04 ultrasonic sensor was connected to the RedBoard and programmed to measure distance and transmit the values through serial communication. The sensor was tested using a ruler to evaluate its resolution and precision. In the second part, a motor driver and two motors were connected and programmed to move the robot forward, backward, left, and right at different speeds using serial commands. The integration of the distance sensor with the motor control code to stop the robot when an object was closer than 10 cm was planned but not completed during the lab session. 
+In the first part of the lab, an HC-SR04 ultrasonic sensor was connected to the RedBoard and programmed to measure distance and transmit the values through serial communication. The sensor was tested using a ruler to evaluate its resolution and precision. In the second part, a motor driver and two motors were connected and programmed to move the robot forward, backward, left, and right at different speeds using serial commands. The integration of the distance sensor with the motor control code to stop the robot when an object was closer than 10 cm was completed after the scheduled lab period and verified to function correctly. 
 
 # Methods/Test:
 
@@ -23,7 +23,7 @@ In part 1, the ultrasonic sensor was connected to the RedBoard following the wir
 *Figure 1: Wired RedBoard circuit showing the Ultrasonic Sensor*
  
 
-In part 2, the connections for the ultrasonic sensors were moved to digital pins 7 and 6. The motor driver (TB6612FNG) was then connected between the RedBoard and two DC motors. The mother's driver allows the Arduino to control both the speed and direction of the motors using PWM signals and directional control pins. Each motor was connected to a channel on the motor driver, allowing independent control of the robot's left and right wheels. 
+In part 2, the connections for the ultrasonic sensors were moved to digital pins 7 and 6. The motor driver (TB6612FNG) was then connected between the RedBoard and two DC motors. The motor driver allows the Arduino to control both the speed and direction of the motors using PWM signals and directional control pins. Each motor was connected to a channel on the motor driver, allowing independent control of the robot's left and right wheels. 
 
 ### Part 1 - Ultrasonic Distance Measurement 
 
@@ -282,7 +282,7 @@ The program was tested by sending commands via the serial interface and observin
 
 ## Collision Avoidance Programming
 
-The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. After the scheduled lab session, the distance-sensing code was successfully integrated into the motor-control algorithm. The program continuously monitors the distance measured by the ultrasonic sensor and automatically stops the motors when an object is detected closer than 10 cm. This functionality was tested after implementation to confirm that the robot stops when approaching an obstacle again through the serial interface. 
+The final step of the lab required integrating the ultrasonic sensor code with the motor control program so that the motors would automatically stop when an object was detected within 10 cm of the robot. After the scheduled lab session, the distance-sensing code was successfully integrated into the motor-control algorithm. The program continuously monitors the distance measured by the ultrasonic sensor and automatically stops the motors when an object is detected closer than 10 cm. This functionality was tested after implementation to confirm that the robot stops when approaching an obstacle and resumes operation when new commands are entered through the serial interface. 
 
 # Results 
 
@@ -306,9 +306,9 @@ Figure 3 shows a sample of the distance measurements recorded in the Arduino ser
 
 ## Part 2: Motor Driver and Motor Movement 
 
-After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. The base code was modified slightly since we did not use a switch, as the original code includes. 
+After connecting the TB6612FNG motor driver and two DC motors, the base motor control program was uploaded to the RedBoard to verify the wiring configuration. Both motors received the control signals correctly and rotated in both forward and reverse directions. The base code was slightly modified because we did not use a switch, as in the original code. 
 
-The modified base code can be seen here:
+The modified code can be seen here: 
 
 
 ```cpp
